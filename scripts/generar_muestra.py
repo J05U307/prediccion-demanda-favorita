@@ -3,7 +3,7 @@ Genera una submuestra documentada del dataset Corporacion Favorita
 Grocery Sales Forecasting para el proyecto (Random Forest Regressor).
 
 Salida:
-  - data/muestra_favorita.csv    (rejilla diaria cruda, para Google Colab)
+  - data/muestra_favorita.csv.gz  (rejilla diaria cruda, para Google Colab)
   - weka/weka_train.arff        (entrenamiento con features, para WEKA)
   - weka/weka_test.arff         (prueba con features, para WEKA)
 
@@ -119,7 +119,7 @@ def escribir_csv(df):
             "is_weekend", "is_holiday", "onpromotion", "oil", "transactions",
             "unit_sales", "set"]
     out = df[cols]
-    path = SALIDA / "muestra_favorita.csv"
+    path = SALIDA / "muestra_favorita.csv.gz"
     out.to_csv(path, index=False)
     print(f"[CSV] {path} -> {len(out):,} filas (incluye historia previa)")
 

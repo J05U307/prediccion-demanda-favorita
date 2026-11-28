@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
-CSV_MUESTRA = RAIZ / "data" / "muestra_favorita.csv"
+CSV_MUESTRA = RAIZ / "data" / "muestra_favorita.csv.gz"   # pandas lo lee comprimido
 
 TRAIN_START = "2016-01-01"   # la historia previa (desde 2015-11-01) solo sirve para los rezagos
 TRAIN_END = "2017-05-31"     # entrenamiento hasta esta fecha; prueba desde el día siguiente
