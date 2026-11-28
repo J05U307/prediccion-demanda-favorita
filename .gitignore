@@ -23,3 +23,4 @@ docs/salida/
 
 # Copia sin comprimir de la muestra (en el repo va muestra_favorita.csv.gz)
 data/*.csv
+.claude/
