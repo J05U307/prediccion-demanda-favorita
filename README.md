@@ -79,8 +79,10 @@ python -m src.reporte     # métricas y figuras de la evaluación (models/evalua
 
 ## Informe en Word
 
-El informe se mantiene en [`docs/informe.md`](docs/informe.md). Para generar el `.docx`
-(requiere `pip install -r requirements-dev.txt`):
+El informe se mantiene en [`docs/informe.md`](docs/informe.md). El script lo convierte en un `.docx`
+maquetado (portada, índices, tablas y figuras numeradas, encabezado y numeración de páginas). Si está
+instalado ONLYOFFICE, lo usa para calcular los números de página de los índices. Requiere
+`pip install -r requirements-dev.txt`:
 
 ```bash
 python docs/generar_word.py    # -> docs/salida/informe.docx

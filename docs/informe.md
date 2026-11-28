@@ -1,22 +1,27 @@
+<!-- PORTADA: docs/generar_word.py arma la portada del Word con estos mismos datos -->
 <div align="center">
 
 **UNIVERSIDAD PRIVADA ANTENOR ORREGO**
 
-Proyecto de Aprendizaje Estadístico
+Facultad de Ingeniería  
+Escuela Profesional de Ingeniería de Computación y Sistemas – Ingeniería de Sistemas e Inteligencia Artificial
 
-![Logo UPAO](img/logo-upao.jpg)
+<img src="img/logo-upao.jpg" alt="Logo UPAO" width="180">
+
+**PROYECTO DE APRENDIZAJE ESTADÍSTICO**
 
 **“Predicción de la demanda y análisis de patrones de venta de productos de un supermercado mediante técnicas de aprendizaje estadístico”**
 
-Curso: Aprendizaje Estadístico
+**Curso:** Aprendizaje Estadístico  
+**Docente:** Dr. Teobaldo Hernan Sagastegui Chigne
 
-**Integrantes:**
-
+**Integrantes:**  
 Cusquisiban Alcantara, Josue  
 Marceliano Más, Yeral  
 Garcia Minga, Abraham Edson
 
-**2026 - 02**
+Trujillo – Perú  
+2026 - 02
 
 </div>
 
@@ -120,6 +125,8 @@ El proyecto se plantea principalmente bajo un enfoque de aprendizaje **supervisa
 
 Los datos provienen del repositorio de la competencia “Corporación Favorita Grocery Sales Forecasting” de Kaggle (Kaggle, s.f.-a). La estructura de los campos analizados se clasifica a continuación:
 
+*Tabla 1. Estructura de los campos del dataset Corporación Favorita*
+
 | **Archivo fuente** | **Atributo / Variable** | **Tipo de dato** | **Clasificación ML** | **Descripción técnica** |
 |:---|:---|:---|:---|:---|
 | train.csv | id | Numérico (Int) | Identificador | Código único del registro transaccional. |
@@ -186,6 +193,8 @@ Para evaluar la estabilidad del modelo antes de la prueba final se aplicó valid
 
 Los resultados por fold, obtenidos con los hiperparámetros finales de la sección 4.2.1 (max_depth = 14, min_samples_leaf = 10), se muestran a continuación; los gráficos correspondientes se presentan en la Figura 8 (sección 6.1). Esta misma validación cruzada se utilizó para elegir los hiperparámetros (sección 4.2.1), por lo que sus resultados son una medida de estabilidad y no una estimación independiente del desempeño futuro.
 
+*Tabla 2. Resultados de la validación cruzada temporal por fold*
+
 | **Fold** | **Periodo de validación** | **Registros entren.** | **Registros valid.** | **MAE** | **RMSE** | **RMSLE** | **R²** |
 |:---|:---|:--:|:--:|:--:|:--:|:--:|:--:|
 | 1 | 2016-08-05 a 2016-10-03 | 52 080 | 14 400 | 13.1110 | 27.9966 | 0.5529 | 0.9062 |
@@ -195,6 +204,8 @@ Los resultados por fold, obtenidos con los hiperparámetros finales de la secci�
 | 5 | 2017-04-02 a 2017-05-31 | 109 680 | 14 400 | 14.0520 | 50.2415 | 0.6105 | 0.6908 |
 
 Resumen de la validación cruzada:
+
+*Tabla 3. Resumen de la validación cruzada temporal*
 
 | **Métrica** | **Promedio** | **Desviación estándar** |
 |:------------|:------------:|:-----------------------:|
@@ -263,6 +274,8 @@ Para el punto 4.1 se exploró el modelo en **WEKA** (versión 3.8.6). El procedi
 
 **Resultados de la exploración (submuestra):**
 
+*Tabla 4. Resultados de WEKA en los conjuntos de entrenamiento y prueba*
+
 | **Conjunto**            | **Correlación** | **MAE** | **RMSE** | **RAE**   | **RRSE** |
 |:------------------------|:----------------|:--------|:---------|:----------|:---------|
 | Entrenamiento (124 080) | 0.9877          | 5.76    | 15.85    | 11.56 %   | 16.48 %  |
@@ -281,7 +294,7 @@ La importancia de variables calculada por WEKA situó en los primeros lugares a 
 La implementación se realizó en Python, con las siguientes bibliotecas: pandas y numpy para el manejo de datos, y scikit-learn (Pedregosa et al., 2011) para la codificación, el modelo RandomForestRegressor y las métricas. El código está organizado en módulos dentro de la carpeta src/: features.py (carga de la muestra y construcción de variables), train.py (separación cronológica, codificación, entrenamiento y exportación), tuning.py (selección de hiperparámetros), evaluate.py (métricas), predict.py (predicción para una tienda, un producto y una fecha) y reporte.py (cálculo de la evaluación y generación de las figuras 5 a 11). El cuaderno de **Google Colab** (notebooks/proyecto_favorita_random_forest.ipynb) reutiliza estos módulos, de modo que el entrenamiento, la evaluación y el sistema desplegado ejecutan la misma lógica (la organización del código para el despliegue se detalla en el capítulo VII). El flujo es el siguiente:
 
 1. **Importación de bibliotecas** (pandas, numpy, matplotlib, RandomForestRegressor, OrdinalEncoder y métricas).
-2. **Carga de la muestra:** se lee muestra_favorita.csv (submuestra de la sección 3.1). El cuaderno permite subir el archivo o descargarlo desde una URL.
+2. **Carga de la muestra:** se lee data/muestra_favorita.csv.gz (submuestra de la sección 3.1). En Google Colab, el cuaderno clona el repositorio de GitHub e instala las versiones fijadas antes de cargarla.
 3. **Limpieza de datos:** se reemplazan las devoluciones (unit_sales < 0) por 0 y se verifica la ausencia de valores nulos (nulos = 0).
 4. **Ingeniería de características:** por cada combinación tienda–producto se calculan los rezagos lag_1, lag_7, lag_14, los promedios móviles ma_7, ma_14, ma_28 (con shift(1) para no usar la venta del mismo día) y transactions_lag1. Los rezagos usan solo información anterior a la fecha a predecir, evitando la fuga de información (RNF-04).
 5. **Codificación de variables categóricas:** store_nbr, item_nbr, family, city, state y type se codifican con OrdinalEncoder (adecuado para modelos de árboles); las variables numéricas se usan directamente.
@@ -291,6 +304,8 @@ La implementación se realizó en Python, con las siguientes bibliotecas: pandas
 9. **Predicción y métricas:** se predice sobre el conjunto de prueba, se aplica la transformación inversa expm1 y se truncan en 0 los negativos; se calculan MAE, RMSE, RMSLE y R².
 
 **Configuración del modelo en Python:**
+
+*Tabla 5. Hiperparámetros del modelo final en Python*
 
 | **Parámetro**     | **Valor** | **Descripción**                          |
 |:------------------|:----------|:-----------------------------------------|
@@ -303,7 +318,7 @@ La implementación se realizó en Python, con las siguientes bibliotecas: pandas
 
 Los resultados obtenidos se reportan en la sección V. El entorno de ejecución fue Python 3.12.13 y scikit-learn 1.9.1. Las diferencias con la exploración en WEKA (WEKA usa los parámetros por defecto de la herramienta, mientras que el modelo de Python usa hiperparámetros seleccionados por validación cruzada, y además emplean distinto codificador de variables categóricas) se declaran explícitamente; ambos usan el mismo tipo de modelo, la misma variable objetivo y la misma separación temporal.
 
-**Enlace al cuaderno de Google Colab:** <https://colab.research.google.com/drive/1TBbO-To5ZqtFYN9bH7oq2fLQ5ymItKxu?usp=sharing>
+**Enlace al cuaderno de Google Colab:** <https://colab.research.google.com/github/J05U307/prediccion-demanda-favorita/blob/main/notebooks/proyecto_favorita_random_forest.ipynb>
 
 ![Figura 4. Colab: carga de la muestra y limpieza](img/fig04-colab-carga-limpieza.png)
 
@@ -320,6 +335,8 @@ La primera versión del modelo de Python se entrenó con los valores por defecto
 El mejor RMSLE de validación (0.6423) lo obtuvo la configuración sin límite de profundidad y min_samples_leaf = 10, pero la configuración max_depth = 14 y min_samples_leaf = 10 alcanzó 0.6434, una diferencia de 0.0011 muy inferior a la desviación estándar del RMSLE entre folds (0.1115), con un tamaño en memoria de 27.9 MB frente a 79.7 MB. Por ese motivo se eligió **max_depth = 14 y min_samples_leaf = 10**. El modelo original (sin límite y min_samples_leaf = 1) quedó en el último lugar (0.6548) y ocupaba 925.9 MB. La memoria se estimó a partir del número de nodos de los árboles del modelo ajustado con todo el entrenamiento.
 
 **Configuraciones evaluadas** (ordenadas por RMSLE de validación; en negrita, la elegida; la configuración 12 es el modelo original):
+
+*Tabla 6. Configuraciones evaluadas en la búsqueda de hiperparámetros*
 
 | **N.º** | **max_depth** | **min_samples_leaf** | **RMSLE (CV)** | **R² (CV)** | **Memoria (MB)** |
 |:--:|:--|:--:|:--:|:--:|:--:|
@@ -354,6 +371,8 @@ Este apartado demuestra que el modelo se aplicó y que se comprobó su desempeñ
 4. **Procedimiento:** el modelo Random Forest Regressor se ajustó con el conjunto de entrenamiento y generó predicciones para el conjunto de prueba. Las predicciones, obtenidas en escala logarítmica, se devolvieron a unidades vendidas mediante la transformación inversa.
 5. **Resultados reales (conjunto de prueba):**
 
+*Tabla 7. Métricas del Random Forest en el conjunto de prueba (Python y WEKA)*
+
 | **Modelo**                   | **MAE** | **RMSE** | **RMSLE** | **R²** |
 |:-----------------------------|:--------|:---------|:----------|:-------|
 | Random Forest (Python)       | 11.88   | 28.45    | 0.5657    | 0.8720 |
@@ -377,6 +396,8 @@ En WEKA no se calculó RMSLE de forma directa (WEKA no la incluye entre sus mét
 
 **Importancia de variables (Python, top 12):**
 
+*Tabla 8. Importancia de las variables del modelo (12 principales)*
+
 | **Variable**      | **Importancia** |
 |:------------------|:----------------|
 | ma_7              | 0.8337          |
@@ -398,10 +419,12 @@ En WEKA no se calculó RMSLE de forma directa (WEKA no la incluye entre sus mét
 - Salida de la ejecución en WEKA (weka_resultados.txt) y capturas de la interfaz de WEKA (Figuras 1, 2 y 3).
 - Código del sistema en la carpeta src/ y cuaderno de Colab ejecutado (notebooks/proyecto_favorita_random_forest.ipynb) con la captura de la carga de la muestra (Figura 4), la búsqueda de hiperparámetros (Figura 5) y los gráficos de importancia y de real frente a predicho (Figura 6).
 
-**Cuaderno en línea:** <https://colab.research.google.com/drive/1TBbO-To5ZqtFYN9bH7oq2fLQ5ymItKxu?usp=sharing>
+**Cuaderno en línea:** <https://colab.research.google.com/github/J05U307/prediccion-demanda-favorita/blob/main/notebooks/proyecto_favorita_random_forest.ipynb>
 
 - Resultados de la evaluación del modelo y del sistema (métricas en entrenamiento y prueba, validación cruzada, modelos de referencia, error por segmento y residuos): Figuras 7 a 11 (sección VI).
 - Ejemplo de comparación real vs. predicho (primeras 10 filas del conjunto de prueba):
+
+*Tabla 9. Ventas reales y predichas en los primeros 10 registros de prueba*
 
 | **#** | **unit_sales real** | **unit_sales predicho** |
 |:-------|:--------------------|:------------------------|
@@ -434,6 +457,8 @@ Este capítulo evalúa el modelo Random Forest Regressor y el sistema de predicc
 ## 6.1 Métricas y Evaluación del Modelo
 
 Las métricas utilizadas (MAE, RMSE, RMSLE y R²) se definieron en la sección 5.1. A continuación se comparan sus valores en el conjunto de entrenamiento y en el de prueba para detectar un posible sobreajuste.
+
+*Tabla 10. Métricas en los conjuntos de entrenamiento y prueba*
 
 | **Conjunto**  | **MAE** | **RMSE** | **RMSLE** | **R²** |
 |:--------------|:-------:|:--------:|:---------:|:------:|
@@ -471,6 +496,8 @@ Esta sección evalúa si el sistema aporta valor frente a alternativas simples, 
 
 El Random Forest se comparó, sobre el mismo conjunto de prueba, con tres predictores que no aprenden nada: repetir las ventas de hace 7 días (ingenuo estacional), repetir las de ayer (ingenuo) y usar el promedio móvil de los últimos 7 días.
 
+*Tabla 11. Comparación con modelos de referencia sin aprendizaje*
+
 | **Modelo** | **MAE** | **RMSE** | **RMSLE** | **R²** |
 |:---|:--:|:--:|:--:|:--:|
 | Ingenuo estacional (ventas de hace 7 días) | 15.6493 | 36.7544 | 0.7754 | 0.7863 |
@@ -489,11 +516,15 @@ El Random Forest se comparó, sobre el mismo conjunto de prueba, con tres predic
 
 Se calcularon el MAE y el RMSLE por tienda, familia de producto, día de la semana, promoción y feriado (Figura 10). Las tablas siguientes resumen los resultados por tienda, por familia y por condición (promoción y feriado).
 
+*Tabla 12. Error del modelo por tienda*
+
 | **Tienda** | **Registros** | **Venta media** | **MAE** | **RMSLE** |
 |:--|:--:|:--:|:--:|:--:|
 | 1 | 6 080 | 19.20 | 6.32 | 0.5752 |
 | 24 | 6 080 | 32.72 | 9.84 | 0.6252 |
 | 44 | 6 080 | 82.33 | 19.47 | 0.4882 |
+
+*Tabla 13. Error del modelo por familia de productos*
 
 | **Familia** | **Registros** | **Venta media** | **MAE** | **RMSLE** |
 |:--|:--:|:--:|:--:|:--:|
@@ -507,6 +538,8 @@ Se calcularon el MAE y el RMSLE por tienda, familia de producto, día de la sema
 | GROCERY I | 5 928 | 23.52 | 6.71 | 0.5220 |
 | PERSONAL CARE | 228 | 15.75 | 4.75 | 0.3789 |
 | EGGS | 228 | 0.00 | 0.00 | 0.0002 |
+
+*Tabla 14. Error del modelo según promoción y feriado*
 
 | **Condición** | **Registros** | **Venta media** | **MAE** | **RMSLE** |
 |:--|:--:|:--:|:--:|:--:|
@@ -541,6 +574,8 @@ La Figura 11 presenta el histograma de los residuos en escala logarítmica (la m
 ### 6.2.4 Cumplimiento de requisitos
 
 La siguiente tabla contrasta los resultados con los requisitos no funcionales de la sección 2.2.2 y con dos criterios operativos adicionales definidos para este informe (superar a la línea base y mantener un R² de validación cruzada cercano al de prueba, con una diferencia menor a 0.05).
+
+*Tabla 15. Cumplimiento de requisitos*
 
 | **Requisito** | **Criterio** | **Valor obtenido** | **Estado** |
 |:---|:---|:---|:---|
@@ -586,6 +621,8 @@ Para que el repositorio sea liviano y reproducible, solo contiene código, confi
 
 Estructura del repositorio:
 
+*Tabla 16. Estructura del repositorio en GitHub*
+
 | **Ruta** | **Contenido** |
 |:---|:---|
 | README.md | Portada del proyecto: descripción, resultados, estructura, enlace a la aplicación e instrucciones de ejecución. |
@@ -620,6 +657,8 @@ La carpeta docs/ contiene este informe en formato Markdown (docs/informe.md), qu
 
 El código del cuaderno se reorganizó en módulos reutilizables, de modo que el entrenamiento, la evaluación, el cuaderno de Colab y la aplicación web ejecuten exactamente la misma lógica y no existan dos versiones distintas del cálculo de las variables:
 
+*Tabla 17. Módulos del sistema*
+
 | **Módulo** | **Función** |
 |:---|:---|
 | src/features.py | Carga y limpieza de la muestra; variables de rezago (lag_1, lag_7, lag_14), promedios móviles (ma_7, ma_14, ma_28) y calendario, usando solo información anterior a la fecha a predecir; separación cronológica. |
@@ -645,6 +684,8 @@ Ejecución local:
 4. (Opcional) Reproducir el modelo y la evaluación con python -m src.tuning, python -m src.train y python -m src.reporte.
 
 Pruebas automáticas (pytest):
+
+*Tabla 18. Pruebas automáticas del sistema*
 
 | **ID** | **Prueba** | **Resultado esperado** |
 |:---|:---|:---|
@@ -688,6 +729,8 @@ Para actualizar el modelo se vuelve a ejecutar el entrenamiento, se reemplazan l
 
 El despliegue debía realizarse en un hosting gratuito. Con base en su documentación oficial (consultada en noviembre de 2026) se compararon las siguientes opciones:
 
+*Tabla 19. Alternativas de hosting evaluadas*
+
 | **Opción** | **Dónde se ejecuta el Python** | **Evaluación** |
 |:---|:---|:---|
 | A. Streamlit Community Cloud | Servidor de Streamlit | **Elegida.** Es gratuita, publica directamente desde un repositorio público de GitHub y permite construir toda la interfaz solo con Python (Streamlit, s.f.-a). |
@@ -708,6 +751,8 @@ La Figura 13 muestra la arquitectura. El navegador del usuario se comunica con l
 ### 7.2.5 Interfaz: pestañas de la web
 
 La aplicación organiza su contenido en tres pestañas. La primera es la de predicción, porque es lo que el usuario busca al abrir la aplicación:
+
+*Tabla 20. Pestañas de la aplicación web*
 
 | **Pestaña** | **Contenido en la web** | **Equivalente en GitHub** |
 |:---|:---|:---|
@@ -741,6 +786,8 @@ La interfaz usa iconos en lugar de emojis y se adapta al ancho de un celular.
 ### 7.2.8 Verificación del despliegue y evidencias
 
 Una vez publicada la aplicación se realizaron las siguientes verificaciones:
+
+*Tabla 21. Verificación del despliegue*
 
 | **ID** | **Verificación** | **Resultado** |
 |:---|:---|:---|
