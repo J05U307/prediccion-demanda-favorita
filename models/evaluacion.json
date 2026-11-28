@@ -1,0 +1,325 @@
+{
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 14,
+    "min_samples_split": 2,
+    "min_samples_leaf": 10
+  },
+  "importancia": {
+    "ma_7": 0.8337,
+    "lag_7": 0.0395,
+    "lag_1": 0.0232,
+    "ma_28": 0.0191,
+    "lag_14": 0.0164,
+    "transactions_lag1": 0.0132,
+    "day": 0.0123,
+    "ma_14": 0.0106,
+    "dow": 0.0075,
+    "month": 0.0053,
+    "item_nbr": 0.004,
+    "oil": 0.0036,
+    "class": 0.0027,
+    "onpromotion": 0.0022,
+    "store_nbr": 0.0021,
+    "cluster": 0.0013,
+    "is_holiday": 0.0011,
+    "family": 0.001,
+    "is_weekend": 0.0004,
+    "type": 0.0002,
+    "city": 0.0002,
+    "perishable": 0.0001,
+    "state": 0.0001
+  },
+  "entrenamiento_vs_prueba": {
+    "Entrenamiento": {
+      "MAE": 13.3951,
+      "RMSE": 42.1869,
+      "RMSLE": 0.5449,
+      "R2": 0.8078
+    },
+    "Prueba": {
+      "MAE": 11.8764,
+      "RMSE": 28.4496,
+      "RMSLE": 0.5657,
+      "R2": 0.872
+    }
+  },
+  "cv_folds": {
+    "1": {
+      "MAE": 13.111,
+      "RMSE": 27.9966,
+      "RMSLE": 0.5529,
+      "R2": 0.9062,
+      "periodo": "2016-08-05 a 2016-10-03",
+      "registros_entrenamiento": 52080,
+      "registros_validacion": 14400
+    },
+    "2": {
+      "MAE": 15.8211,
+      "RMSE": 40.6351,
+      "RMSLE": 0.6159,
+      "R2": 0.811,
+      "periodo": "2016-10-04 a 2016-12-02",
+      "registros_entrenamiento": 66480,
+      "registros_validacion": 14400
+    },
+    "3": {
+      "MAE": 19.1054,
+      "RMSE": 46.4987,
+      "RMSLE": 0.8379,
+      "R2": 0.7365,
+      "periodo": "2016-12-03 a 2017-01-31",
+      "registros_entrenamiento": 80880,
+      "registros_validacion": 14400
+    },
+    "4": {
+      "MAE": 14.2872,
+      "RMSE": 31.1702,
+      "RMSLE": 0.5999,
+      "R2": 0.8614,
+      "periodo": "2017-02-01 a 2017-04-01",
+      "registros_entrenamiento": 95280,
+      "registros_validacion": 14400
+    },
+    "5": {
+      "MAE": 14.052,
+      "RMSE": 50.2415,
+      "RMSLE": 0.6105,
+      "R2": 0.6908,
+      "periodo": "2017-04-02 a 2017-05-31",
+      "registros_entrenamiento": 109680,
+      "registros_validacion": 14400
+    }
+  },
+  "cv_resumen": {
+    "MAE": {
+      "promedio": 15.2753,
+      "desv_estandar": 2.3518
+    },
+    "RMSE": {
+      "promedio": 39.3084,
+      "desv_estandar": 9.581
+    },
+    "RMSLE": {
+      "promedio": 0.6434,
+      "desv_estandar": 0.1115
+    },
+    "R2": {
+      "promedio": 0.8012,
+      "desv_estandar": 0.0882
+    }
+  },
+  "linea_base": {
+    "Ingenuo estacional (hace 7 días)": {
+      "MAE": 15.6493,
+      "RMSE": 36.7544,
+      "RMSLE": 0.7754,
+      "R2": 0.7863
+    },
+    "Ingenuo (ayer)": {
+      "MAE": 20.2566,
+      "RMSE": 46.1993,
+      "RMSLE": 0.786,
+      "R2": 0.6624
+    },
+    "Promedio móvil de 7 días": {
+      "MAE": 15.9372,
+      "RMSE": 35.6982,
+      "RMSLE": 0.6512,
+      "R2": 0.7984
+    },
+    "Random Forest": {
+      "MAE": 11.8764,
+      "RMSE": 28.4496,
+      "RMSLE": 0.5657,
+      "R2": 0.872
+    }
+  },
+  "mejora_vs_mejor_base_pct": {
+    "MAE": 24.1,
+    "RMSE": 20.3,
+    "RMSLE": 13.1
+  },
+  "segmentos": {
+    "tienda": {
+      "1": {
+        "registros": 6080,
+        "venta_media": 19.1961,
+        "MAE": 6.3218,
+        "RMSLE": 0.5752
+      },
+      "24": {
+        "registros": 6080,
+        "venta_media": 32.7248,
+        "MAE": 9.8392,
+        "RMSLE": 0.6252
+      },
+      "44": {
+        "registros": 6080,
+        "venta_media": 82.3281,
+        "MAE": 19.4682,
+        "RMSLE": 0.4882
+      }
+    },
+    "familia": {
+      "PRODUCE": {
+        "registros": 2736,
+        "venta_media": 122.3468,
+        "MAE": 22.7741,
+        "RMSLE": 0.4338
+      },
+      "FROZEN FOODS": {
+        "registros": 228,
+        "venta_media": 54.9342,
+        "MAE": 17.7262,
+        "RMSLE": 0.4415
+      },
+      "BEVERAGES": {
+        "registros": 5928,
+        "venta_media": 39.53,
+        "MAE": 13.2218,
+        "RMSLE": 0.6491
+      },
+      "POULTRY": {
+        "registros": 1368,
+        "venta_media": 28.6704,
+        "MAE": 12.9635,
+        "RMSLE": 0.7824
+      },
+      "DAIRY": {
+        "registros": 228,
+        "venta_media": 61.6096,
+        "MAE": 10.2627,
+        "RMSLE": 0.3516
+      },
+      "BREAD/BAKERY": {
+        "registros": 456,
+        "venta_media": 36.1425,
+        "MAE": 9.129,
+        "RMSLE": 0.6072
+      },
+      "MEATS": {
+        "registros": 912,
+        "venta_media": 23.9712,
+        "MAE": 7.4754,
+        "RMSLE": 0.3294
+      },
+      "GROCERY I": {
+        "registros": 5928,
+        "venta_media": 23.5211,
+        "MAE": 6.7068,
+        "RMSLE": 0.522
+      },
+      "PERSONAL CARE": {
+        "registros": 228,
+        "venta_media": 15.7456,
+        "MAE": 4.7492,
+        "RMSLE": 0.3789
+      },
+      "EGGS": {
+        "registros": 228,
+        "venta_media": 0.0,
+        "MAE": 0.0,
+        "RMSLE": 0.0002
+      }
+    },
+    "dia": {
+      "Lunes": {
+        "registros": 2640,
+        "venta_media": 42.4589,
+        "MAE": 11.4144,
+        "RMSLE": 0.5971
+      },
+      "Martes": {
+        "registros": 2640,
+        "venta_media": 37.5898,
+        "MAE": 10.8182,
+        "RMSLE": 0.5797
+      },
+      "Miércoles": {
+        "registros": 2400,
+        "venta_media": 50.216,
+        "MAE": 12.2147,
+        "RMSLE": 0.5545
+      },
+      "Jueves": {
+        "registros": 2640,
+        "venta_media": 34.4158,
+        "MAE": 10.1138,
+        "RMSLE": 0.5648
+      },
+      "Viernes": {
+        "registros": 2640,
+        "venta_media": 42.9026,
+        "MAE": 11.8339,
+        "RMSLE": 0.5526
+      },
+      "Sábado": {
+        "registros": 2640,
+        "venta_media": 53.0983,
+        "MAE": 13.7963,
+        "RMSLE": 0.5501
+      },
+      "Domingo": {
+        "registros": 2640,
+        "venta_media": 53.0631,
+        "MAE": 12.9743,
+        "RMSLE": 0.5586
+      }
+    },
+    "promocion": {
+      "Sin promoción": {
+        "registros": 16600,
+        "venta_media": 41.5448,
+        "MAE": 11.1838,
+        "RMSLE": 0.573
+      },
+      "Con promoción": {
+        "registros": 1640,
+        "venta_media": 77.1894,
+        "MAE": 18.8864,
+        "RMSLE": 0.4862
+      }
+    },
+    "feriado": {
+      "Día normal": {
+        "registros": 17840,
+        "venta_media": 45.0168,
+        "MAE": 11.922,
+        "RMSLE": 0.5627
+      },
+      "Feriado": {
+        "registros": 400,
+        "venta_media": 32.834,
+        "MAE": 9.8408,
+        "RMSLE": 0.6872
+      }
+    }
+  },
+  "residuos": {
+    "sesgo_medio_unidades": 3.674,
+    "residuo_medio_log": -0.0127,
+    "mediana_error_abs": 5.24,
+    "p90_error_abs": 27.44,
+    "pct_error_hasta_5": 48.8,
+    "pct_error_hasta_10": 68.5
+  },
+  "requisitos": {
+    "RNF-01 R² >= 0.85 en prueba": [
+      0.872,
+      true
+    ],
+    "RNF-02 RMSLE < 0.40": [
+      0.5657,
+      false
+    ],
+    "Validez: mejora a la mejor línea base (RMSLE y MAE)": [
+      null,
+      true
+    ],
+    "Estabilidad: |R² CV - R² prueba| < 0.05": [
+      0.0708,
+      false
+    ]
+  }
+}
