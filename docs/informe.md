@@ -4,7 +4,7 @@
 **UNIVERSIDAD PRIVADA ANTENOR ORREGO**
 
 Facultad de Ingeniería  
-Escuela Profesional de Ingeniería de Computación y Sistemas – Ingeniería de Sistemas e Inteligencia Artificial
+Escuela Profesional de Ingeniería de Sistemas e Inteligencia Artificial
 
 <img src="img/logo-upao.jpg" alt="Logo UPAO" width="180">
 

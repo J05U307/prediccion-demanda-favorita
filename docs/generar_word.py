@@ -50,8 +50,7 @@ ANCHO_MAX_FIG, ALTO_MAX_FIG = Cm(15.5), Cm(15)
 PORTADA = {
     "universidad": "UNIVERSIDAD PRIVADA ANTENOR ORREGO",
     "facultad": "FACULTAD DE INGENIERÍA",
-    "escuela": "Escuela Profesional de Ingeniería de Computación y Sistemas –\n"
-               "Ingeniería de Sistemas e Inteligencia Artificial",
+    "escuela": "Escuela Profesional de Ingeniería de Sistemas e Inteligencia Artificial",
     "tipo": "PROYECTO DE APRENDIZAJE ESTADÍSTICO",
     "titulo": "“Predicción de la demanda y análisis de patrones de venta de productos de un "
               "supermercado mediante técnicas de aprendizaje estadístico”",
