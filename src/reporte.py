@@ -1,6 +1,7 @@
 """Evaluación completa del modelo final (Parte VI del informe).
 
 Genera las tablas en models/evaluacion.json y las figuras en docs/img/:
+  fig05  búsqueda de hiperparámetros (a partir de models/tuning.csv)
   fig06  importancia de variables y real vs predicho
   fig07  métricas en entrenamiento y prueba (sobreajuste)
   fig08  validación cruzada temporal
@@ -41,9 +42,30 @@ def tabla(df):
     return json.loads(df.round(4).to_json(orient="index", force_ascii=False))
 
 
+def figura_tuning():
+    """fig05: RMSLE de validación y tamaño de cada configuración de la búsqueda."""
+    d = pd.read_csv(RAIZ / "models" / "tuning.csv").sort_values("cv_RMSLE", ascending=False)
+    prof = d["max_depth"].map(lambda v: "sin límite" if pd.isna(v) else f"{int(v)}")
+    d["etq"] = "prof. " + prof + " · hoja " + d["min_samples_leaf"].astype(int).astype(str)
+    final = (d["max_depth"] == PARAMS_FINAL["max_depth"]) & (d["min_samples_leaf"] == PARAMS_FINAL["min_samples_leaf"])
+    orig = d["max_depth"].isna() & (d["min_samples_leaf"] == 1)
+    colores = np.where(final, AZUL, np.where(orig, ROJO, GRIS))
+    fig, ax = plt.subplots(1, 2, figsize=(13, 5.5), sharey=True)
+    ax[0].barh(d["etq"], d["cv_RMSLE"], color=colores)
+    ax[0].set_xlim(d["cv_RMSLE"].min() - .005, d["cv_RMSLE"].max() + .002)
+    ax[0].set(title="RMSLE promedio en validación cruzada (menor es mejor)")
+    ax[1].barh(d["etq"], d["memoria_mb"], color=colores)
+    for y, v in enumerate(d["memoria_mb"]):
+        ax[1].text(v, y, f" {v:.0f} MB", va="center", fontsize=8)
+    ax[1].set(title="Tamaño del modelo en memoria (MB, escala log)", xscale="log")
+    fig.suptitle("Búsqueda de hiperparámetros (azul: modelo final; rojo: modelo original)")
+    guardar(fig, "fig05-busqueda-hiperparametros.png")
+
+
 def main():
     IMG.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font.size": 10})
+    figura_tuning()
 
     train, test = separar(construir_dataset(cargar_muestra()))
     enc = ajustar_encoder(train)
