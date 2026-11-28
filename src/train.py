@@ -26,8 +26,11 @@ MODELO_PATH = RAIZ / "models" / "rf_favorita.joblib"
 META_PATH = RAIZ / "models" / "metadata.json"
 
 PARAMS_ORIGINAL = dict(n_estimators=100, max_depth=None, min_samples_split=2, min_samples_leaf=1)
-# Hiperparámetros finales: se eligen con validación cruzada temporal (src/tuning.py)
-PARAMS_FINAL = dict(PARAMS_ORIGINAL)
+# Hiperparámetros finales, elegidos con validación cruzada temporal (src/tuning.py,
+# models/tuning.csv): su RMSLE de validación (0.6434) queda a 0.001 del mejor de la
+# rejilla, muy por debajo de la variación entre folds, con el modelo más liviano de
+# ese grupo (~28 MB en memoria frente a ~926 MB del original).
+PARAMS_FINAL = dict(n_estimators=100, max_depth=14, min_samples_split=2, min_samples_leaf=10)
 
 
 def ajustar_encoder(train: pd.DataFrame) -> OrdinalEncoder:

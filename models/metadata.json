@@ -1,0 +1,33 @@
+{
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 14,
+    "min_samples_split": 2,
+    "min_samples_leaf": 10
+  },
+  "random_state": 42,
+  "metricas_entrenamiento": {
+    "MAE": 13.395078039718276,
+    "RMSE": 42.18688290103988,
+    "RMSLE": 0.5449001952062049,
+    "R2": 0.807762304362337
+  },
+  "metricas_prueba": {
+    "MAE": 11.876391385843643,
+    "RMSE": 28.449619220861486,
+    "RMSLE": 0.5657227151294547,
+    "R2": 0.8719737955808314
+  },
+  "registros": {
+    "entrenamiento": 124080,
+    "prueba": 18240
+  },
+  "versiones": {
+    "python": "3.12.13",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "tamano_mb": 10.13
+}
