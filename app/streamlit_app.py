@@ -65,7 +65,7 @@ def leer_json(nombre):
 
 def fecha_larga(f):
     f = pd.Timestamp(f)
-    return f"{DIAS[f.dayofweek]} {f.day} de {MESES[f.month - 1]} de {f.year}"
+    return f"{DIAS[f.day_of_week]} {f.day} de {MESES[f.month - 1]} de {f.year}"
 
 
 def cantidad(x, kg):
