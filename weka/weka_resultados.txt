@@ -1,0 +1,84 @@
+java.lang.reflect.InaccessibleObjectException: Unable to make protected final java.lang.Class java.lang.ClassLoader.defineClass(java.lang.String,byte[],int,int,java.security.ProtectionDomain) throws java.lang.ClassFormatError accessible: module java.base does not "opens java.lang" to unnamed module @39ed3c8d
+	at java.base/java.lang.reflect.AccessibleObject.throwInaccessibleObjectException(AccessibleObject.java:343)
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:319)
+	at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:267)
+	at java.base/java.lang.reflect.Method.checkCanSetAccessible(Method.java:182)
+	at java.base/java.lang.reflect.Method.setAccessible(Method.java:176)
+	at weka.core.WekaPackageClassLoaderManager.injectClasses(WekaPackageClassLoaderManager.java:792)
+	at weka.core.WekaPackageClassLoaderManager.injectAllClassesInFromStream(WekaPackageClassLoaderManager.java:690)
+	at weka.core.WekaPackageClassLoaderManager.injectMTJCoreClasses(WekaPackageClassLoaderManager.java:118)
+	at weka.core.WekaPackageManager.<clinit>(WekaPackageManager.java:255)
+	at weka.core.ResourceUtils.readProperties(ResourceUtils.java:241)
+	at weka.core.ResourceUtils.readProperties(ResourceUtils.java:184)
+	at weka.core.Utils.readProperties(Utils.java:183)
+	at weka.core.Capabilities.<clinit>(Capabilities.java:104)
+	at weka.classifiers.AbstractClassifier.getCapabilities(AbstractClassifier.java:509)
+	at weka.classifiers.trees.RandomTree.getCapabilities(RandomTree.java:690)
+	at weka.classifiers.trees.RandomForest.getCapabilities(RandomForest.java:228)
+	at weka.classifiers.meta.Bagging.buildClassifier(Bagging.java:681)
+	at weka.classifiers.evaluation.Evaluation.evaluateModel(Evaluation.java:1632)
+	at weka.classifiers.Evaluation.evaluateModel(Evaluation.java:668)
+	at weka.classifiers.AbstractClassifier.runClassifier(AbstractClassifier.java:141)
+	at weka.classifiers.trees.RandomForest.main(RandomForest.java:871)
+
+Options: -I 100 -num-slots 4 -attribute-importance 
+
+=== Classifier model (full training set) ===
+
+RandomForest
+
+Bagging with 100 iterations and base learner
+
+weka.classifiers.trees.RandomTree -K 0 -M 1.0 -V 0.001 -S 1 -do-not-check-capabilities
+
+Attribute importance based on average impurity decrease (and number of nodes using that attribute)
+
+ 858967.8  (   941)  family
+ 574105.55 (  4977)  class
+ 242340.65 (   303)  perishable
+ 171978.52 ( 39587)  item_nbr
+  95800.22 (  7663)  type
+  71728.36 (315048)  ma_7
+  65050.73 ( 14164)  cluster
+  61782.97 (276551)  ma_28
+  58219.28 (292587)  ma_14
+  45745.09 ( 29646)  store_nbr
+  41379.83 (338760)  lag_7
+  29482.24 ( 13751)  state
+  27186.28 (316694)  lag_14
+  24723.69 (369020)  lag_1
+  18207.78 ( 17610)  city
+  17876.83 ( 65647)  is_weekend
+  13123.9  ( 45251)  onpromotion
+  10445.14 (280920)  transactions_lag1
+   8878.78 (258408)  dow
+   8607.26 ( 75643)  is_holiday
+   5936.81 (385573)  oil
+   4679.74 (401725)  day
+   3230.17 (307558)  month
+
+
+Time taken to build model: 27.44 seconds
+
+Time taken to test model on training data: 10.66 seconds
+
+=== Error on training data ===
+
+Correlation coefficient                  0.9877
+Mean absolute error                      5.7649
+Root mean squared error                 15.8543
+Relative absolute error                 11.5631 %
+Root relative squared error             16.4774 %
+Total Number of Instances           124080     
+
+Time taken to test model on test data: 1.55 seconds
+
+=== Error on test data ===
+
+Correlation coefficient                  0.9358
+Mean absolute error                     12.3349
+Root mean squared error                 28.1132
+Relative absolute error                 26.3662 %
+Root relative squared error             35.217  %
+Total Number of Instances            18240     
+

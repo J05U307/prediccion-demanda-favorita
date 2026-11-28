@@ -1,0 +1,22 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datos originales de Kaggle (pesados; se descargan desde Kaggle)
+data/raw/
+
+# WEKA: librerías y archivos ARFF (pesados; se regeneran con scripts/generar_muestra.py)
+weka/libs/
+weka/*.arff
+
+# Documentos originales y salidas generadas (viven solo en la computadora)
+docs/original/
+docs/salida/
+*.docx
+~$*
+
+# Sistema
+.DS_Store
