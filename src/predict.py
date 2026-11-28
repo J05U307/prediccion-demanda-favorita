@@ -11,7 +11,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.features import (CSV_MUESTRA, SERIE, TARGET, TRAIN_START,
+from src.features import (CSV_MUESTRA, SERIE, TARGET, TRAIN_END, TRAIN_START,
                           agregar_rezagos, agregar_variables_calendario, cargar_muestra)
 from src.train import MODELO_PATH, matriz, predecir
 
@@ -31,6 +31,7 @@ class Predictor:
         self.fecha_min = pd.Timestamp(TRAIN_START)
         self.fecha_max = self.hist["date"].max()
         self.fecha_pronostico = self.fecha_max + pd.Timedelta(days=1)
+        self.inicio_prueba = pd.Timestamp(TRAIN_END) + pd.Timedelta(days=1)   # días que el modelo no vio
 
     # ---- catálogos para la interfaz ----
     def tiendas(self) -> pd.DataFrame:
@@ -59,9 +60,9 @@ class Predictor:
                 f"(o usar el pronóstico del {self.fecha_pronostico.date()}).")
         fila = self._serie(store, item)
         fila = fila[fila["date"] == fecha]
-        pred = float(predecir(self.model, matriz(fila, self.encoder))[0])
-        return {"fecha": fecha, "prediccion": pred, "real": float(fila[TARGET].iloc[0]),
-                "onpromotion": int(fila["onpromotion"].iloc[0])}
+        return {"fecha": fecha, **self._resultado(fila), "real": float(fila[TARGET].iloc[0]),
+                "onpromotion": int(fila["onpromotion"].iloc[0]),
+                "is_holiday": int(fila["is_holiday"].iloc[0])}
 
     def pronosticar(self, store: int, item: int, onpromotion: int = 0, is_holiday: int = 0) -> dict:
         serie = self._serie(store, item)
@@ -72,9 +73,20 @@ class Predictor:
         base = self.hist[(self.hist["store_nbr"] == store) & (self.hist["item_nbr"] == item)]
         ext = pd.concat([base, agregar_variables_calendario(pd.DataFrame([nueva]))], ignore_index=True)
         fila = agregar_rezagos(ext).iloc[[-1]]
-        pred = float(predecir(self.model, matriz(fila, self.encoder))[0])
-        return {"fecha": self.fecha_pronostico, "prediccion": pred,
+        return {"fecha": self.fecha_pronostico, **self._resultado(fila),
                 "onpromotion": int(onpromotion), "is_holiday": int(is_holiday)}
+
+    def _resultado(self, fila: pd.DataFrame) -> dict:
+        """Predicción, rango probable y promedio de la semana anterior para una fila.
+
+        El rango va del percentil 10 al 90 de las predicciones de los árboles del
+        bosque: indica cuánto discrepan entre sí, no es un intervalo de confianza formal.
+        """
+        X = matriz(fila, self.encoder)
+        por_arbol = np.array([t.predict(X.values)[0] for t in self.model.estimators_])
+        bajo, alto = np.clip(np.expm1(np.percentile(por_arbol, [10, 90])), 0, None)
+        return {"prediccion": float(predecir(self.model, X)[0]), "rango": (float(bajo), float(alto)),
+                "promedio_7d": float(fila["ma_7"].iloc[0])}
 
     def historial(self, store: int, item: int, hasta=None, dias: int = 60) -> pd.DataFrame:
         """Ventas reales y predichas de los últimos `dias` hasta la fecha indicada."""
