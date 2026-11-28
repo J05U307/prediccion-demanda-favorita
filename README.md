@@ -6,7 +6,7 @@ Proyecto del curso **Aprendizaje Estadístico** — Universidad Privada Antenor 
 
 **Integrantes:** Cusquisiban Alcantara, Josue · Marceliano Más, Yeral · Garcia Minga, Abraham Edson
 
-**Aplicación web:** _[URL de la app]_ · **Informe completo:** [docs/informe.md](docs/informe.md)
+**Aplicación web:** https://prediccion-demanda-favorita.streamlit.app/ · **Informe completo:** [docs/informe.md](docs/informe.md)
 
 ## Problema
 
