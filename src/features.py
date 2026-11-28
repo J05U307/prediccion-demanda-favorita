@@ -33,7 +33,7 @@ def cargar_muestra(path=CSV_MUESTRA) -> pd.DataFrame:
 def agregar_variables_calendario(df: pd.DataFrame) -> pd.DataFrame:
     """dow, month, day e is_weekend a partir de la fecha (lunes = 0)."""
     df = df.copy()
-    df["dow"] = df["date"].dt.dayofweek
+    df["dow"] = df["date"].dt.day_of_week
     df["month"] = df["date"].dt.month
     df["day"] = df["date"].dt.day
     df["is_weekend"] = (df["dow"] >= 5).astype(int)
